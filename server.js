@@ -172,3 +172,6 @@ app.use((err, _req, res, _next) => {
   res.status(400).json({ error: message });
 });
 app.listen(PORT, () => console.log(`LocalMart is running at http://localhost:${PORT}`));
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
