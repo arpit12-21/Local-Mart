@@ -7,6 +7,11 @@ const path = require("path");
 const fs = require("fs");
 
 const app = express();
+app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, "data", "db.json");
 const UPLOAD_DIR = path.join(__dirname, "public", "uploads");
